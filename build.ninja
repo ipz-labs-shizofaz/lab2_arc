@@ -1,0 +1,33 @@
+# Minimal build.ninja that uses the above rules
+include rules.ninja
+
+# directories
+objdir = obj
+libdir = lib
+bindir = bin
+
+# object files
+build $objdir/greet.o: cxx src/greet.cpp
+    depfile = $objdir/greet.o.d
+
+build $objdir/main.o: cxx src/main.cpp
+    depfile = $objdir/main.o.d
+
+# static library
+build $libdir/libgreet.a: ar $objdir/greet.o
+
+# executable (link)
+build $bindir/app: link $objdir/main.o $libdir/libgreet.a
+    LDFLAGS = -L$libdir -lgreet
+
+# default target
+default $bindir/app
+
+# convenience phony targets
+build all: phony $bindir/app
+
+# clean action (not native to ninja, helper below)
+rule cleandir
+    command = rm -rf obj lib bin
+    description = CLEAN
+build clean: cleandir
