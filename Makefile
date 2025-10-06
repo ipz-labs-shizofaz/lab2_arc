@@ -1,5 +1,3 @@
-# Simple Makefile: builds static library libgreet.a and executable bin/app
-
 CXX = g++
 AR = ar
 CXXFLAGS = -std=c++17 -O2 -I./src

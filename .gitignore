@@ -2,6 +2,4 @@
 /lib
 /obj
 
-build.ninja
-rules.ninja
 .ninja_log

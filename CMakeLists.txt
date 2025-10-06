@@ -11,9 +11,3 @@ target_include_directories(greet PUBLIC ${CMAKE_SOURCE_DIR}/src)
 # executable
 add_executable(app src/main.cpp)
 target_link_libraries(app PRIVATE greet)
-
-# notes:
-# To configure for Ninja generator run:
-#   cmake -S . -B build -G Ninja
-# then build with:
-#   cmake --build build
